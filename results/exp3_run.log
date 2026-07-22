@@ -1,0 +1,70 @@
+============================================================
+Experiment 3: Robust CPT Portfolio Optimisation
+============================================================
+
+[1] Loading 30D data...
+    X_train: (1127, 30)
+
+[2] Portfolio direction: q0 = S_tr^{-1} v̄ / (v̄^T S_tr^{-1} v̄)
+    ||q0||_1 = 21.999357,  c_max = 0.045456
+    q0 min=-1.5382  q0 max=1.6046  mean(abs)=0.7333
+
+[3] Loading / fitting models...
+  Loaded fitted models from /workspace/project/results/exp2_models.pkl
+  Exp2 ambiguity set: ['InvGamma', 'GIG', 'InvGaussian', 'Lognormal', 'NPMLE']
+
+  Using ambiguity set: ['InvGamma', 'GIG', 'InvGaussian', 'Lognormal', 'NPMLE']
+
+[4] Generating Sobol scenarios and compressing...
+  Generating 131072 Sobol draws (seed=42)...
+  InvGamma: a_k=0.89827, b_k=0.09685, s_k=7.25641
+  InvGamma: compressed scenarios  mean=1.0138  std=7.8676  p5=-10.8701  p95=12.9952
+  GIG: a_k=0.90192, b_k=0.09442, s_k=7.25368
+  GIG: compressed scenarios  mean=0.9973  std=7.2699  p5=-10.3295  p95=12.3877
+  InvGaussian: a_k=0.87877, b_k=0.11972, s_k=7.24300
+  InvGaussian: compressed scenarios  mean=0.9986  std=7.2422  p5=-10.5831  p95=12.6718
+  Lognormal: a_k=0.87751, b_k=0.12042, s_k=7.24570
+  Lognormal: compressed scenarios  mean=0.9938  std=7.1143  p5=-10.4050  p95=12.4734
+  NPMLE: a_k=0.93625, b_k=0.06078, s_k=7.25558
+  NPMLE: compressed scenarios  mean=0.9943  std=7.0785  p5=-9.9241  p95=11.9477
+
+  Models with scenarios: ['InvGamma', 'GIG', 'InvGaussian', 'Lognormal', 'NPMLE']
+
+[5] Running robust CPT optimisation...
+    r_f = 1.25% p.a.  (0.004960% daily)
+    Reference returns: [0.0, 5.0, 10.0]% p.a.
+    c_max = 0.045456
+
+  r_0=0.0% p.a. ...
+    c_star=0.000000  robust_val=0.009377  worst_case=InvGamma  gap=0.00e+00  [12.7s]
+
+  r_0=5.0% p.a. ...
+    c_star=0.001906  robust_val=-0.046251  worst_case=InvGamma  gap=0.00e+00  [12.7s]
+
+  r_0=10.0% p.a. ...
+    c_star=0.004447  robust_val=-0.097486  worst_case=InvGamma  gap=0.00e+00  [12.8s]
+
+[5b] Nominal branch optima per model ...
+ r_0_annual (%)  c_nom_InvGamma  CPT_nom_InvGamma    c_nom_GIG  CPT_nom_GIG  c_nom_InvGaussian  CPT_nom_InvGaussian  c_nom_Lognormal  CPT_nom_Lognormal  c_nom_NPMLE  CPT_nom_NPMLE
+            0.0    4.254349e-11          0.009377 4.254349e-11     0.009377       4.254349e-11             0.009377     4.254349e-11           0.009377 4.254349e-11       0.009377
+            5.0    1.906016e-03         -0.046251 2.025536e-03    -0.045891       1.994632e-03            -0.045886     2.029548e-03          -0.045791 2.105159e-03      -0.045811
+           10.0    4.447371e-03         -0.097486 4.726250e-03    -0.096727       4.654140e-03            -0.096717     4.735611e-03          -0.096516 4.912037e-03      -0.096557
+
+[5c] Holdout descriptive CPT evaluation ...
+    r_0=0%: c*=0.000000  holdout CPT=0.00938  n=482
+    r_0=5%: c*=0.001906  holdout CPT=-0.04995  n=482
+    r_0=10%: c*=0.004447  holdout CPT=-0.10528  n=482
+    Holdout CPT table -> /workspace/project/results/exp3_holdout_cpt.csv
+
+[6] Results summary:
+ r_0_annual (%)   c_star  robust_CPT_val active_worst_case  gap
+            0.0 0.000000        0.009377          InvGamma  0.0
+            5.0 0.001906       -0.046251          InvGamma  0.0
+           10.0 0.004447       -0.097486          InvGamma  0.0
+
+[7] Saving results...
+    Results table -> /workspace/project/results/exp3_cpt_results.csv
+    Nominal branch table -> /workspace/project/results/exp3_nominal_branches.csv
+  Branch plot saved to /workspace/project/results/exp3_cpt_branches.png
+
+Exp 3 complete.

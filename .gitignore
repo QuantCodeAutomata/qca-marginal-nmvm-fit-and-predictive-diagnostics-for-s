@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+
+# Distribution / packaging
+dist/
+build/
+.eggs/
+*.egg-info/
+
+# Environment variables
+.env
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Large data caches (regeneratable)
+data/*.parquet
+data/*.csv
+data/*.feather
+
+# mlflow artifacts
+mlruns/

@@ -1,0 +1,12 @@
+Best model: InvGamma
+Ambiguity set (5 models):
+  InvGamma: holdout log score = -52.473846
+  GIG: holdout log score = -52.482492
+  InvGaussian: holdout log score = -52.489411
+  Lognormal: holdout log score = -52.491859
+  NPMLE: holdout log score = -52.491427
+
+Not retained:
+  Gaussian: holdout log score = -56.742182
+  Gamma: holdout log score = -52.571482
+  Exponential: holdout log score = -52.642048

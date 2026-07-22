@@ -1,0 +1,59 @@
+============================================================
+Experiment 2: 30D Multivariate NMVM Fit
+============================================================
+
+[1] Loading 30D data...
+    Train: (1127, 30)  Test: (482, 30)
+    Tickers: ['MMM', 'AXP', 'AMGN', 'AMZN', 'AAPL', 'BA', 'CAT', 'CVX', 'CSCO', 'KO', 'DIS', 'GS', 'HD', 'HON', 'IBM', 'JNJ', 'JPM', 'MCD', 'MRK', 'MSFT', 'NKE', 'NVDA', 'PG', 'CRM', 'SHW', 'TRV', 'UNH', 'VZ', 'V', 'WMT']
+
+[2] Fitting all models...
+  Training set: n=1127, d=30, det(S_n) exp=17.3952
+  Gaussian: train_loglik=-57776.4940, n_params=495 [0.00s]
+  Fitting GIG...
+  GIG: train_loglik=-54215.9766, m=1.0089, n_params=527 [0.42s]
+  Fitting InvGaussian...
+  InvGaussian: train_loglik=-54253.2989, m=1.0006, n_params=526 [0.39s]
+  Fitting InvGamma...
+  InvGamma: train_loglik=-54227.7473, m=1.1866, n_params=526 [0.31s]
+  Fitting Gamma...
+  Gamma: train_loglik=-54351.8976, m=0.9769, n_params=526 [0.40s]
+  Fitting Exponential...
+  Exponential: train_loglik=-54477.1259, m=1.0190, n_params=525 [0.41s]
+  Fitting Lognormal...
+  Lognormal: train_loglik=-54245.7234, m=0.9649, n_params=526 [0.03s]
+  Fitting NPMLE...
+  NPMLE: train_loglik=-54200.5036, m=1.0251, n_params=568 [0.28s]
+
+[3] Computing holdout log scores...
+
+    Best model: InvGamma  (holdout log score = -52.473846)
+    InvGamma            : -52.473846
+    GIG                 : -52.482492
+    InvGaussian         : -52.489411
+    NPMLE               : -52.491427
+    Lognormal           : -52.491859
+    Gamma               : -52.571482
+    Exponential         : -52.642048
+    Gaussian            : -56.742182
+
+[4] Building bootstrap ambiguity set (block_length=5, n_bootstrap=4000)...
+    Ambiguity set (5 models): ['InvGamma', 'GIG', 'InvGaussian', 'Lognormal', 'NPMLE']
+
+[5] Model Comparison Table:
+      Model  In Ambiguity Set  Holdout LogScore  Train LogScore           AIC           BIC  n_params        m
+   InvGamma              True        -52.473846      -48.116901 109507.494619 112151.862053       526 1.186571
+        GIG              True        -52.482492      -48.106457 109485.953164 112135.347913       527 1.008885
+InvGaussian              True        -52.489411      -48.139573 109558.597825 112202.965259       526 1.000555
+      NPMLE              True        -52.491427      -48.092727 109537.007284 112392.521928       568 1.025135
+  Lognormal              True        -52.491859      -48.132851 109543.446865 112187.814300       526 0.964896
+      Gamma             False        -52.571482      -48.227061 109755.795113 112400.162547       526 0.976854
+Exponential             False        -52.642048      -48.338177 110004.251865 112643.591985       525 1.019032
+   Gaussian             False        -56.742182      -51.265744 116542.987973 119031.508657       495 1.000000
+
+[6] Saving results...
+    Comparison table -> results/exp2_model_comparison.csv
+    Ambiguity set -> results/exp2_ambiguity_set.txt
+  Plot saved to /workspace/project/results/exp2_holdout_scores.png
+    Fitted models -> results/exp2_models.pkl
+
+Exp 2 complete in 5.0s.
